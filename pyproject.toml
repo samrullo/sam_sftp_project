@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sam-sftp"
+version = "0.1.0"
+description = "Corporate SFTP Utility"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["python-dotenv", "ipython", "ruff", "tqdm", "paramiko", "sampytools"]
+
+[project.optional-dependencies]
+dev = ["pytest", "setuptools","build"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["experiments*", "tests", "tests*"]
+
+[tool.uv.sources]
+private-pypi = { url = "https://pnv-it-lreg0001.mgmt.corporate.org/repository/pypi/simple" }
+
+[tool.uv.pip]
+index-url = "https://pnv-it-lreg0001.mgmt.corporate.org/repository/pypi/simple"
+find-links = ["./py_wheels/"]
+extra-index-url = []
+no-index = false
